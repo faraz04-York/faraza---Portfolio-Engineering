@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Prevents search engines from indexing this unlisted page -->
+    <meta name="robots" content="noindex, nofollow">
+    <title>CIVL 2150 CAD E-Portfolio | Faraz Ahmad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        terracotta: '#C86D51',
+                        terracottaHover: '#B25B41',
+                        mossGreen: '#2D4A3E',
+                        mossHover: '#233B31',
+                        linenBg: '#F4F1EA',
+                        linenCard: '#FAF8F5',
+                        sageAccent: '#8A9A86',
+                        sageLight: '#E8ECE7',
+                        charcoalText: '#222523',
+                        borderWarm: '#E2DDD3'
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    borderRadius: {
+                        'organic-1': '1.75rem 0.75rem 1.75rem 0.75rem',
+                        'organic-2': '0.75rem 1.75rem 0.75rem 1.75rem'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F4F1EA;
+            color: #222523;
+            -webkit-font-smoothing: antialiased;
+            background-image: radial-gradient(rgba(34, 37, 35, 0.22) 0.85px, transparent 0.85px);
+            background-size: 18px 18px;
+        }
+        .paper-grain {
+            background-color: #FAF8F5;
+            box-shadow: 0 8px 20px -6px rgba(45, 74, 62, 0.05), 0 3px 8px -2px rgba(200, 109, 81, 0.03);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .drawing-card {
+            position: relative;
+            z-index: 1;
+            border-color: #E2DDD3;
+            transition: transform 0.38s cubic-bezier(0.25, 0.85, 0.35, 1),
+                        box-shadow 0.24s ease-out;
+        }
+        .drawing-card h2 {
+            transition: color 0.28s ease;
+        }
+        .drawing-card:hover,
+        .drawing-card.is-pointer-hover {
+            z-index: 25;
+            transform: translateY(-3px) scale(1.014);
+            border-color: #E2DDD3;
+            box-shadow:
+                0 16px 32px -12px rgba(20, 26, 23, 0.14),
+                0 6px 14px -6px rgba(45, 74, 62, 0.09);
+        }
+        .drawing-card[data-theme="moss"]:hover h2,
+        .drawing-card[data-theme="moss"].is-pointer-hover h2 {
+            color: #2D4A3E;
+        }
+        .drawing-card[data-theme="terracotta"]:hover h2,
+        .drawing-card[data-theme="terracotta"].is-pointer-hover h2 {
+            color: #C86D51;
+        }
+        @media (hover: none) {
+            .drawing-card:hover,
+        .drawing-card.is-pointer-hover {
+                transform: none;
+                box-shadow: none;
+            }
+        }
+        .filter-btn.active {
+            background-color: #2D4A3E;
+            color: #FAF8F5;
+            box-shadow: 0 4px 12px rgba(45, 74, 62, 0.22);
+        }
+        /* Subtle side CAD drafting motifs */
+        .cad-side-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden;
+        }
+        .cad-motif {
+            position: fixed;
+            will-change: transform;
+            user-select: none;
+        }
+        /* Custom slider styling for mobile/desktop zoom control */
+        input[type="range"].zoom-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #E2DDD3;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"].zoom-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #C86D51;
+            border: 2px solid #FAF8F5;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+            cursor: pointer;
+        }
+        input[type="range"].zoom-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #C86D51;
+            border: 2px solid #FAF8F5;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="selection:bg-terracotta/20 selection:text-terracotta flex flex-col min-h-screen">
+
+    <!-- Subtle Side CAD Motifs (Wide Screens Only so Mobile/Main Column Stay Clean) -->
+    <div id="cadSideLayer" class="cad-side-layer hidden xl:block" aria-hidden="true">
+        <!-- Left Top: UCS Triad + X/Y Axes -->
+        <div id="motif-ucs" class="cad-motif left-5 top-28 text-mossGreen/30">
+            <svg width="88" height="88" viewBox="0 0 88 88" fill="none">
+                <line x1="20" y1="68" x2="72" y2="68" stroke="#C86D51" stroke-width="1.5" stroke-linecap="round"/>
+                <polygon points="76,68 69,64.5 69,71.5" fill="#C86D51"/>
+                <line x1="20" y1="68" x2="20" y2="16" stroke="#2D4A3E" stroke-width="1.5" stroke-linecap="round"/>
+                <polygon points="20,12 16.5,19 23.5,19" fill="#2D4A3E"/>
+                <circle cx="20" cy="68" r="3" fill="#FAF8F5" stroke="#222523" stroke-width="1.3"/>
+                <text x="74" y="62" fill="#C86D51" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">X</text>
+                <text x="26" y="18" fill="#2D4A3E" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">Y</text>
+                <text x="10" y="82" fill="#222523" font-family="JetBrains Mono, monospace" font-size="9">UCS</text>
+            </svg>
+        </div>
+
+        <!-- Left Mid: Centerline Crosshair + Concentric Bolt Circle -->
+        <div id="motif-crosshair" class="cad-motif left-7 top-[44%] text-mossGreen/30">
+            <svg width="96" height="96" viewBox="0 0 96 96" fill="none">
+                <circle cx="48" cy="48" r="28" stroke="#2D4A3E" stroke-width="1.2" stroke-dasharray="5 3"/>
+                <circle cx="48" cy="48" r="14" stroke="#C86D51" stroke-width="1.2"/>
+                <line x1="8" y1="48" x2="88" y2="48" stroke="#222523" stroke-width="0.9" stroke-dasharray="10 3 2 3"/>
+                <line x1="48" y1="8" x2="48" y2="88" stroke="#222523" stroke-width="0.9" stroke-dasharray="10 3 2 3"/>
+                <text x="54" y="22" fill="#2D4A3E" font-family="JetBrains Mono, monospace" font-size="9">&Oslash;56</text>
+            </svg>
+        </div>
+
+        <!-- Left Lower: Construction Triangle + Angle Arc -->
+        <div id="motif-triangle" class="cad-motif left-6 bottom-24 text-charcoalText/30">
+            <svg width="92" height="84" viewBox="0 0 92 84" fill="none">
+                <polygon points="16,66 74,66 16,20" stroke="#2D4A3E" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <path d="M 32 66 A 16 16 0 0 0 27 53" stroke="#C86D51" stroke-width="1.3"/>
+                <text x="35" y="61" fill="#C86D51" font-family="JetBrains Mono, monospace" font-size="9">60&deg;</text>
+            </svg>
+        </div>
+
+        <!-- Right Top: CAD Dimension Extension & Arrowhead -->
+        <div id="motif-dim" class="cad-motif right-6 top-32">
+            <svg width="92" height="92" viewBox="0 0 92 92" fill="none">
+                <line x1="22" y1="22" x2="22" y2="74" stroke="#222523" stroke-width="0.9" stroke-dasharray="3 3"/>
+                <line x1="68" y1="22" x2="68" y2="74" stroke="#222523" stroke-width="0.9" stroke-dasharray="3 3"/>
+                <line x1="22" y1="46" x2="68" y2="46" stroke="#C86D51" stroke-width="1.3"/>
+                <line x1="18" y1="50" x2="26" y2="42" stroke="#C86D51" stroke-width="1.4"/>
+                <line x1="64" y1="50" x2="72" y2="42" stroke="#C86D51" stroke-width="1.4"/>
+                <text x="31" y="39" fill="#2D4A3E" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">1:100</text>
+            </svg>
+        </div>
+
+        <!-- Right Mid: Isometric Cube Wireframe -->
+        <div id="motif-iso" class="cad-motif right-6 top-[46%]">
+            <svg width="94" height="94" viewBox="0 0 94 94" fill="none">
+                <polygon points="47,14 78,32 78,66 47,84 16,66 16,32" stroke="#2D4A3E" stroke-width="1.3"/>
+                <polyline points="16,32 47,50 78,32" stroke="#2D4A3E" stroke-width="1.2"/>
+                <line x1="47" y1="50" x2="47" y2="84" stroke="#C86D51" stroke-width="1.3" stroke-dasharray="4 2.5"/>
+                <text x="53" y="22" fill="#222523" font-family="JetBrains Mono, monospace" font-size="8.5">ISO</text>
+            </svg>
+        </div>
+
+        <!-- Left Extra Top-Mid: Orthographic Projection Symbol -->
+        <div id="motif-ortho" class="cad-motif left-5 top-[30%]">
+            <svg width="88" height="84" viewBox="0 0 88 84" fill="none">
+                <circle cx="26" cy="42" r="11" stroke="#2D4A3E" stroke-width="1.3"/>
+                <circle cx="26" cy="42" r="5" stroke="#C86D51" stroke-width="1.2"/>
+                <polygon points="46,31 74,24 74,60 46,53" stroke="#2D4A3E" stroke-width="1.3" fill="none"/>
+                <text x="14" y="66" fill="#222523" font-family="JetBrains Mono, monospace" font-size="8.5">ORTHO</text>
+            </svg>
+        </div>
+
+        <!-- Left Extra Mid-Low: Fillet Radius & Tangent Arc -->
+        <div id="motif-fillet" class="cad-motif left-7 top-[68%]">
+            <svg width="90" height="86" viewBox="0 0 90 86" fill="none">
+                <polyline points="18,64 18,28 54,28" stroke="#222523" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <path d="M 18 48 A 20 20 0 0 1 38 28" stroke="#C86D51" stroke-width="1.5"/>
+                <circle cx="38" cy="48" r="2" fill="#2D4A3E"/>
+                <line x1="38" y1="48" x2="52" y2="34" stroke="#2D4A3E" stroke-width="1.1"/>
+                <text x="44" y="64" fill="#C86D51" font-family="JetBrains Mono, monospace" font-size="9">R20</text>
+            </svg>
+        </div>
+
+        <!-- Right Extra Top-Mid: Polar Array & Tick Marks -->
+        <div id="motif-polar" class="cad-motif right-6 top-[31%]">
+            <svg width="90" height="90" viewBox="0 0 90 90" fill="none">
+                <circle cx="45" cy="45" r="24" stroke="#2D4A3E" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <circle cx="45" cy="21" r="3.5" stroke="#C86D51" stroke-width="1.3"/>
+                <circle cx="65.8" cy="57" r="3.5" stroke="#C86D51" stroke-width="1.3"/>
+                <circle cx="24.2" cy="57" r="3.5" stroke="#C86D51" stroke-width="1.3"/>
+                <text x="54" y="76" fill="#222523" font-family="JetBrains Mono, monospace" font-size="8.5">120&deg;</text>
+            </svg>
+        </div>
+
+        <!-- Right Extra 6th: Fillet Radius & Tangent Arc -->
+        <div id="motif-fillet-r" class="cad-motif right-6 bottom-12">
+            <svg width="90" height="86" viewBox="0 0 90 86" fill="none">
+                <polyline points="20,62 20,26 56,26" stroke="#222523" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <path d="M 20 46 A 20 20 0 0 1 40 26" stroke="#C86D51" stroke-width="1.5"/>
+                <circle cx="40" cy="46" r="2" fill="#2D4A3E"/>
+                <line x1="40" y1="46" x2="54" y2="32" stroke="#2D4A3E" stroke-width="1.1"/>
+                <text x="46" y="62" fill="#C86D51" font-family="JetBrains Mono, monospace" font-size="9">FILLET</text>
+            </svg>
+        </div>
+
+        <!-- Right Extra 7th: Offset & Trim Together Symbol -->
+        <div id="motif-offset-trim" class="cad-motif right-6 bottom-6">
+            <svg width="92" height="86" viewBox="0 0 92 86" fill="none">
+                <!-- Base corner + trimmed extension -->
+                <polyline points="22,22 22,58 64,58" stroke="#2D4A3E" stroke-width="1.4" fill="none"/>
+                <!-- Offset parallel corner -->
+                <polyline points="34,22 34,46 64,46" stroke="#C86D51" stroke-width="1.4" stroke-dasharray="4 2.5" fill="none"/>
+                <!-- Trimmed overhang mark -->
+                <line x1="22" y1="58" x2="22" y2="68" stroke="#C86D51" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+                <line x1="64" y1="58" x2="74" y2="58" stroke="#C86D51" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+                <line x1="18" y1="64" x2="26" y2="70" stroke="#C86D51" stroke-width="1.2"/>
+                <line x1="70" y1="54" x2="76" y2="62" stroke="#C86D51" stroke-width="1.2"/>
+                <text x="36" y="74" fill="#222523" font-family="JetBrains Mono, monospace" font-size="8">OFF+TRIM</text>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Top White Bar + Floating Header Selector -->
+    <div class="fixed top-0 left-0 right-0 z-40 h-14 sm:h-16 bg-white/95 backdrop-blur-md border-b border-borderWarm pointer-events-none"></div>
+    <div class="fixed top-2.5 sm:top-3 left-0 right-0 z-40 px-3 sm:px-4 flex justify-center pointer-events-none">
+        <header class="pointer-events-auto bg-linenCard px-4 sm:px-5 py-1.5 sm:py-2 rounded-full border border-borderWarm shadow-sm flex items-center gap-2 sm:gap-3 text-xs font-semibold text-charcoalText">
+            <span class="font-serif font-bold text-mossGreen px-1.5 sm:px-2 border-r border-borderWarm">Faraz Ahmad</span>
+            <a href="#overview" class="px-2.5 sm:px-3 py-1 rounded-full hover:bg-sageLight/60 transition-all">Overview</a>
+            <a href="#drawings" class="px-2.5 sm:px-3 py-1 rounded-full hover:bg-sageLight/60 transition-all">Drawings (8)</a>
+        </header>
+    </div>
+
+    <main class="relative z-20 flex-grow pt-14 sm:pt-16">
+        <!-- COMPACT HEADER SECTION -->
+        <section id="overview" class="py-4 sm:py-5 px-3 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+            <div class="paper-grain p-4 sm:p-7 rounded-organic-1 border border-borderWarm">
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-mossGreen/10 text-mossGreen text-[11px] font-bold border border-mossGreen/20">
+                        LE/CIVL 2150 &bull; Civil Engineering Graphics
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-terracotta/10 text-terracotta text-[11px] font-bold border border-terracotta/20">
+                        Fall 2026 E-Portfolio
+                    </span>
+                </div>
+                <h1 class="font-serif text-2xl sm:text-3xl font-bold text-charcoalText">
+                    Faraz Ahmad
+                </h1>
+                <p class="text-xs sm:text-sm text-charcoalText/80 mt-2 leading-relaxed">
+                    Selected AutoCAD drawings from Fall 2026 covering 2D & 3D modelling as well as cross-sectional & structural design elements. Click any drawing to inspect fine details with an easy to use scroll zoom and pan feature.
+                </p>
+
+                <!-- Filter Tabs -->
+                <div class="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-borderWarm/70">
+                    <button onclick="filterDrawings('all')" class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-bold transition-all" data-filter="all">
+                        All Drawings (8)
+                    </button>
+                    <button onclick="filterDrawings('miniprojects')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-charcoalText/80 hover:text-terracotta border border-borderWarm transition-all" data-filter="miniprojects">
+                        Mini Projects (3)
+                    </button>
+                    <button onclick="filterDrawings('labs')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-charcoalText/80 hover:text-mossGreen border border-borderWarm transition-all" data-filter="labs">
+                        Lab Assignments (5)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- DRAWINGS SHOWCASE (Compact Cards, Ordered: MP1-P2, MP2, MP1-P1, A6, A5, A7, A1, A2) -->
+        <section id="drawings" class="py-2 sm:py-3 pb-12 px-3 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-5 sm:space-y-6">
+
+            <!-- 1. Mini Project 1 - Part 2 (2150-MP1-P2.jpg) -->
+            <article class="drawing-card bg-[#FAF8F5] p-4 sm:p-5 rounded-organic-1 border border-borderWarm cursor-pointer" data-category="miniprojects" data-theme="moss" onclick="openModal('mp1p2')">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <span class="px-2.5 py-0.5 rounded-full bg-terracotta/15 text-terracotta font-mono text-[10px] font-bold">MINI PROJECT 1 &bull; PART 2</span>
+                    <span class="text-[11px] font-bold text-mossGreen flex items-center gap-1 shrink-0">
+                        Inspect &amp; Zoom <i class="fa-solid fa-magnifying-glass-plus text-[10px]"></i>
+                    </span>
+                </div>
+                <div class="bg-white rounded-lg border border-borderWarm p-2 mb-3 overflow-hidden">
+                    <img src="2150-MP1-P2.jpg" alt="Mini Project 1 Part 2: Cottage Wall Cross-Section" class="w-full h-auto object-contain mx-auto max-h-[240px] sm:max-h-[320px] lg:max-h-[360px]">
+                </div>
+                <h2 class="font-serif text-lg sm:text-xl font-bold text-charcoalText">
+                    Cottage Wall Cross-Section
+                </h2>
+                <p class="text-xs sm:text-[13px] text-charcoalText/85 mt-1.5 leading-relaxed">
+Detailed cross-section through the cottage wall and roof eave assembly at 1:11 scale using personalized thickness values & material hatching separated by layers and labelled via MLEADER annotations. Organizing layers such as studs, insulation, slab, flashing, and roof components.                </p>
+            </article>
+
+            <!-- 2. Mini Project 2 (2150-MP2.jpg) -->
+            <article class="drawing-card bg-[#FAF8F5] p-4 sm:p-5 rounded-organic-2 border border-borderWarm cursor-pointer" data-category="miniprojects" data-theme="terracotta" onclick="openModal('mp2')">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <span class="px-2.5 py-0.5 rounded-full bg-terracotta/15 text-terracotta font-mono text-[10px] font-bold">MINI PROJECT 2</span>
+                    <span class="text-[11px] font-bold text-terracotta flex items-center gap-1 shrink-0">
+                        Inspect &amp; Zoom <i class="fa-solid fa-magnifying-glass-plus text-[10px]"></i>
+                    </span>
+                </div>
+                <div class="bg-white rounded-lg border border-borderWarm p-2 mb-3 overflow-hidden">
+                    <img src="2150-MP2.jpg" alt="Mini Project 2: Cottage Ground Floor Plan and Site Layout" class="w-full h-auto object-contain mx-auto max-h-[240px] sm:max-h-[320px] lg:max-h-[360px]">
+                </div>
+                <h2 class="font-serif text-lg sm:text-xl font-bold text-charcoalText">
+                    Cottage Ground Floor Plan &amp; Pond Site Layout
+                </h2>
+                <p class="text-xs sm:text-[13px] text-charcoalText/85 mt-1.5 leading-relaxed">
+                    Custom ground-floor cottage layout oriented toward the pond within the 50 m × 50 m permissible building zone at 1:100 scale, including porch, entry corridor, open-concept living/dining/kitchen area, bedroom, bathroom, parking, and a herringbone paved walkway to the pond. Rotating and fitting the cottage width and interior layout inside the permissible buildable zone.
+                </p>
+            </article>
+
+            <!-- 3. Mini Project 1 - Part 1 (2150-MP1-P1.jpg) -->
+            <article class="drawing-card bg-[#FAF8F5] p-4 sm:p-5 rounded-organic-1 border border-borderWarm cursor-pointer" data-category="miniprojects" data-theme="moss" onclick="openModal('mp1p1')">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <span class="px-2.5 py-0.5 rounded-full bg-terracotta/15 text-terracotta font-mono text-[10px] font-bold">MINI PROJECT 1 &bull; PART 1</span>
+                    <span class="text-[11px] font-bold text-mossGreen flex items-center gap-1 shrink-0">
+                        Inspect &amp; Zoom <i class="fa-solid fa-magnifying-glass-plus text-[10px]"></i>
+                    </span>
+                </div>
+                <div class="bg-white rounded-lg border border-borderWarm p-2 mb-3 overflow-hidden">
+                    <img src="2150-MP1-P1.jpg" alt="Mini Project 1 Part 1: Cottage Side View Elevation" class="w-full h-auto object-contain mx-auto max-h-[240px] sm:max-h-[320px] lg:max-h-[360px]">
+                </div>
+                <h2 class="font-serif text-lg sm:text-xl font-bold text-charcoalText">
+                    Cottage Side View Elevation
+                </h2>
+                <p class="text-xs sm:text-[13px] text-charcoalText/85 mt-1.5 leading-relaxed">
+Side elevation of the cottage drawn at 1:100 scale using personalized dimensions from the project table alongside visual proportioning. Balancing the pitched gable roof, porch framing, chimney, foundation slope, and siding patterns kept the elevation consistent with the reference design without adding extra dimension lines.                </p>
+            </article>
+
+            <!-- 4. Lab Assignment 6 (2150-A6.jpg) -->
+            <article class="drawing-card bg-[#FAF8F5] p-4 sm:p-5 rounded-organic-2 border border-borderWarm cursor-pointer" data-category="labs" data-theme="terracotta" onclick="openModal('a6')">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <span class="px-2.5 py-0.5 rounded-full bg-sageLight text-mossGreen font-mono text-[10px] font-bold">LAB ASSIGNMENT 6</span>
+                    <span class="text-[11px] font-bold text-terracotta flex items-center gap-1 shrink-0">
+                        Inspect &amp; Zoom <i class="fa-solid fa-magnifying-glass-plus text-[10px]"></i>
+                    </span>
+                </div>
+                <div class="bg-white rounded-lg border border-borderWarm p-2 mb-3 overflow-hidden">
+                    <img src="2150-A6.jpg" alt="Lab Assignment 6: Concrete Beam Reinforcement Section and Elevation" class="w-full h-auto object-contain mx-auto max-h-[240px] sm:max-h-[320px] lg:max-h-[360px]">
+                </div>
+                <h2 class="font-serif text-lg sm:text-xl font-bold text-charcoalText">
+                    Reinforced Concrete Beam Elevation &amp; Cross-Section
+                </h2>
+                <p class="text-xs sm:text-[13px] text-charcoalText/85 mt-1.5 leading-relaxed">
+Longitudinal beam elevation and cross-section detailing top and bottom reinforcing bars, rebar variants, and concrete cover. I offset the reinforcement layers from the outer beam outline according to the given spacing schedule, applied concrete aggregate hatching, and placed the three specified rebar positions in the labelled cross-section.                </p>
+            </article>
+
+            <!-- 5. Lab Assignment 5 (2150-A5.jpg) -->
+            <article class="drawing-card bg-[#FAF8F5] p-4 sm:p-5 rounded-organic-1 border border-borderWarm cursor-pointer" data-category="labs" data-theme="moss" onclick="openModal('a5')">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <span class="px-2.5 py-0.5 rounded-full bg-sageLight text-mossGreen font-mono text-[10px] font-bold">LAB ASSIGNMENT 5</span>
+                    <span class="text-[11px] font-bold text-mossGreen flex items-center gap-1 shrink-0">
+                        Inspect &amp; Zoom <i class="fa-solid fa-magnifying-glass-plus text-[10px]"></i>
+                    </span>
+                </div>
+                <div class="bg-white rounded-lg border border-borderWarm p-2 mb-3 overflow-hidden">
+                    <img src="2150-A5.jpg" alt="Lab Assignment 5: Section B-B and Side-View Projection" class="w-full h-auto object-contain mx-auto max-h-[240px] sm:max-h-[320px] lg:max-h-[360px]">
+                </div>
+                <h2 class="font-serif text-lg sm:text-xl font-bold text-charcoalText">
+                    Model Sectional Drawing &amp; Side View
+                </h2>
+                <p class="text-xs sm:text-[13px] text-charcoalText/85 mt-1.5 leading-relaxed">
+Section B-B paired with a side view showing cut faces, hidden internal features, and dimension lines. Inner circular feature ends just past the 25 mm mark and hatching and hidden/centerline alignment were adjusted accordingly to match the true depth.                </p>
+            </article>
+
+            <!-- 6. Lab Assignment 7 (2150-A7.jpg) -->
+            <article class="drawing-card bg-[#FAF8F5] p-4 sm:p-5 rounded-organic-2 border border-borderWarm cursor-pointer" data-category="labs" data-theme="terracotta" onclick="openModal('a7')">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <span class="px-2.5 py-0.5 rounded-full bg-sageLight text-mossGreen font-mono text-[10px] font-bold">LAB ASSIGNMENT 7</span>
+                    <span class="text-[11px] font-bold text-terracotta flex items-center gap-1 shrink-0">
+                        Inspect &amp; Zoom <i class="fa-solid fa-magnifying-glass-plus text-[10px]"></i>
+                    </span>
+                </div>
+                <div class="bg-white rounded-lg border border-borderWarm p-2 mb-3 overflow-hidden">
+                    <img src="2150-A7.jpg" alt="Lab Assignment 7: 3D Extruded Wall and Opening Model" class="w-full h-auto object-contain mx-auto max-h-[240px] sm:max-h-[320px] lg:max-h-[360px]">
+                </div>
+                <h2 class="font-serif text-lg sm:text-xl font-bold text-charcoalText">
+                    3D Extruded Wall &amp; Interior Opening
+                </h2>
+                <p class="text-xs sm:text-[13px] text-charcoalText/85 mt-1.5 leading-relaxed">
+3D model created using extrusions shaded with edges view to separate wall heights and opening elements such as doors and windows. Some openings sit as distinct elements rather than cut-through solids. Would streamline via Presspull and dedicated 3D layers next time.                </p>
+            </article>
+
+            <!-- 7. Lab Assignment 1 (2150-A1.jpg) -->
+            <article class="drawing-card bg-[#FAF8F5] p-4 sm:p-5 rounded-organic-1 border border-borderWarm cursor-pointer" data-category="labs" data-theme="moss" onclick="openModal('a1')">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <span class="px-2.5 py-0.5 rounded-full bg-sageLight text-mossGreen font-mono text-[10px] font-bold">LAB ASSIGNMENT 1</span>
+                    <span class="text-[11px] font-bold text-mossGreen flex items-center gap-1 shrink-0">
+                        Inspect &amp; Zoom <i class="fa-solid fa-magnifying-glass-plus text-[10px]"></i>
+                    </span>
+                </div>
+                <div class="bg-white rounded-lg border border-borderWarm p-2 mb-3 overflow-hidden">
+                    <img src="2150-A1.jpg" alt="Lab Assignment 1: Geometric Construction and 120-Degree Radial Layout" class="w-full h-auto object-contain mx-auto max-h-[240px] sm:max-h-[320px] lg:max-h-[360px]">
+                </div>
+                <h2 class="font-serif text-lg sm:text-xl font-bold text-charcoalText">
+                    Geometric Layout &amp; Radial Pattern
+                </h2>
+                <p class="text-xs sm:text-[13px] text-charcoalText/85 mt-1.5 leading-relaxed">
+Two 2D AutoCAD practice drawings focusing on center-point construction, diameter-to-radius conversions, and radial spacing. For the lower circular layout, I split 180° into three 60° steps to set the 120° typical spacing, views sit cleanly near the origin without overlapping dimensions.                </p>
+            </article>
+
+            <!-- 8. Lab Assignment 2 (2150-A2.jpg) -->
+            <article class="drawing-card bg-[#FAF8F5] p-4 sm:p-5 rounded-organic-2 border border-borderWarm cursor-pointer" data-category="labs" data-theme="terracotta" onclick="openModal('a2')">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <span class="px-2.5 py-0.5 rounded-full bg-sageLight text-mossGreen font-mono text-[10px] font-bold">LAB ASSIGNMENT 2</span>
+                    <span class="text-[11px] font-bold text-terracotta flex items-center gap-1 shrink-0">
+                        Inspect &amp; Zoom <i class="fa-solid fa-magnifying-glass-plus text-[10px]"></i>
+                    </span>
+                </div>
+                <div class="bg-white rounded-lg border border-borderWarm p-2 mb-3 overflow-hidden">
+                    <img src="2150-A2.jpg" alt="Lab Assignment 2: Construction vs. Clean Final Geometry" class="w-full h-auto object-contain mx-auto max-h-[240px] sm:max-h-[320px] lg:max-h-[360px]">
+                </div>
+                <h2 class="font-serif text-lg sm:text-xl font-bold text-charcoalText">
+                    Construction Lines &amp; Offsets
+                </h2>
+                <p class="text-xs sm:text-[13px] text-charcoalText/85 mt-1.5 leading-relaxed">
+Comparisons showing construction geometry on the left and clean final linework on the right. I used reference circles, offsets, angled lines, and mirroring before trimming excess lines.                </p>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- Minimal Footer (Name Only) -->
+    <footer class="relative z-20 py-6 bg-white border-t border-borderWarm text-center text-xs text-charcoalText/70">
+        <p class="font-serif font-bold text-mossGreen">Faraz Ahmad &bull; LE/CIVL 2150 E-Portfolio</p>
+    </footer>
+
+    <!-- Interactive CAD Lightbox Viewer (Scroll Wheel Zoom + Touch Pan/Pinch + Side Zoom Slider) -->
+    <div id="drawingModal" class="fixed inset-0 z-50 bg-charcoalText/85 backdrop-blur-sm hidden flex items-center justify-center p-2 sm:p-4" onclick="if(event.target===this) closeModal()">
+        <div class="bg-linenCard rounded-organic-1 border border-borderWarm shadow-2xl w-full max-w-5xl overflow-hidden flex flex-col max-h-[95dvh]">
+            <!-- Modal Header & Zoom Controls -->
+            <div class="p-3 sm:px-5 border-b border-borderWarm flex items-center justify-between gap-2 bg-white">
+                <div class="min-w-0">
+                    <span id="modalBadge" class="font-mono text-[10px] font-bold uppercase tracking-wider text-terracotta block truncate"></span>
+                    <h3 id="modalTitle" class="font-serif text-sm sm:text-lg font-bold text-charcoalText truncate"></h3>
+                </div>
+                <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+                    <button type="button" onclick="adjustZoom(-0.35)" title="Zoom Out" aria-label="Zoom out" class="w-8 h-8 rounded-full bg-sageLight hover:bg-mossGreen hover:text-white text-mossGreen text-xs font-bold flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-minus"></i>
+                    </button>
+                    <span id="zoomReadout" class="font-mono text-[11px] font-bold text-charcoalText w-11 text-center">100%</span>
+                    <button type="button" onclick="adjustZoom(0.35)" title="Zoom In" aria-label="Zoom in" class="w-8 h-8 rounded-full bg-sageLight hover:bg-mossGreen hover:text-white text-mossGreen text-xs font-bold flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                    <button type="button" onclick="resetZoom()" title="Reset Zoom" class="px-2 sm:px-2.5 h-8 rounded-full bg-linenBg hover:bg-borderWarm text-charcoalText text-[11px] font-bold transition-colors">
+                        Reset
+                    </button>
+                    <button type="button" onclick="closeModal()" aria-label="Close modal" class="text-charcoalText/60 hover:text-charcoalText text-xl px-1.5 sm:px-2 py-0.5">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Viewport + Side Zoom Slider -->
+            <div class="p-3 sm:p-5 overflow-y-auto flex-grow flex flex-col gap-3">
+                <div class="relative flex items-stretch gap-2 sm:gap-3 bg-white rounded-xl border border-borderWarm overflow-hidden h-[50dvh] sm:h-[62vh]">
+                    <!-- Pan / Zoom Canvas -->
+                    <div id="panViewport" class="relative flex-grow overflow-hidden cursor-grab active:cursor-grabbing select-none touch-none flex items-center justify-center bg-[#F9F8F5]">
+                        <img id="modalImg" src="" alt="Expanded CAD Drawing" draggable="false" class="max-w-full max-h-full object-contain origin-center transition-transform duration-75 ease-out pointer-events-none">
+                        <div class="hidden sm:block absolute bottom-2.5 left-3 bg-charcoalText/75 text-white text-[10px] font-mono px-2.5 py-1 rounded-full pointer-events-none">
+                            Scroll wheel or side slider to zoom &bull; Drag / touch to pan
+                        </div>
+                        <div class="sm:hidden absolute bottom-2 left-2 bg-charcoalText/75 text-white text-[9px] font-mono px-2 py-1 rounded-full pointer-events-none">
+                            Pinch / slider to zoom &bull; Drag to pan
+                        </div>
+                    </div>
+
+                    <!-- Side Zoom Slider Track -->
+                    <div class="w-11 sm:w-12 bg-linenBg/90 border-l border-borderWarm flex flex-col items-center justify-between py-2.5 sm:py-3 shrink-0 select-none">
+                        <button type="button" onclick="adjustZoom(0.25)" aria-label="Zoom in slider top" class="font-mono text-xs font-bold text-mossGreen hover:text-terracotta leading-none p-1">+</button>
+                        <div class="relative flex-grow flex items-center justify-center w-full my-1">
+                            <input
+                                id="sideZoomSlider"
+                                type="range"
+                                min="100"
+                                max="600"
+                                step="10"
+                                value="100"
+                                aria-label="Zoom level slider"
+                                class="zoom-slider w-32 sm:w-44 h-2 -rotate-90"
+                                oninput="setZoomFromSlider(this.value)"
+                            >
+                        </div>
+                        <button type="button" onclick="resetZoom()" aria-label="Reset zoom slider bottom" class="font-mono text-[10px] font-bold text-mossGreen hover:text-terracotta leading-none p-1">1x</button>
+                    </div>
+                </div>
+
+                <p id="modalDesc" class="text-xs sm:text-sm text-charcoalText/90 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const drawingsData = {
+            mp1p2: {
+                badge: 'Mini Project 1 (Part 2)',
+                title: 'Cottage Wall Cross-Section',
+                img: '2150-MP1-P2.jpg',
+                desc: 'Detailed cross-section through the cottage wall and roof eave assembly at 1:11 scale using personalized thickness values & material hatching separated by layers and labelled via MLEADER annotations. Organizing layers such as studs, insulation, slab, flashing, and roof components.'
+            },
+            mp2: {
+                badge: 'Mini Project 2',
+                title: 'Cottage Ground Floor Plan & Pond Site Layout',
+                img: '2150-MP2.jpg',
+                desc: 'Custom ground-floor cottage layout oriented toward the pond within the 50 m × 50 m permissible building zone at 1:100 scale, including porch, entry corridor, open-concept living/dining/kitchen area, bedroom, bathroom, parking, and a herringbone paved walkway to the pond. Rotating and fitting the cottage width and interior layout inside the permissible buildable zone.'
+            },
+            mp1p1: {
+                badge: 'Mini Project 1 (Part 1)',
+                title: 'Cottage Side View Elevation',
+                img: '2150-MP1-P1.jpg',
+                desc: 'Side elevation of the cottage drawn at 1:100 scale using personalized dimensions from the project table alongside visual proportioning. Balancing the pitched gable roof, porch framing, chimney, foundation slope, and siding patterns kept the elevation consistent with the reference design without adding extra dimension lines.'
+            },
+            a6: {
+                badge: 'Lab Assignment 6',
+                title: 'Reinforced Concrete Beam Elevation & Cross-Section',
+                img: '2150-A6.jpg',
+                desc: 'Longitudinal beam elevation and cross-section detailing top and bottom reinforcing bars, rebar variants, and concrete cover. I offset the reinforcement layers from the outer beam outline according to the given spacing schedule, applied concrete aggregate hatching, and placed the three specified rebar positions in the labelled cross-section.'
+            },
+            a5: {
+                badge: 'Lab Assignment 5',
+                title: 'Model Sectional Drawing & Side View',
+                img: '2150-A5.jpg',
+                desc: 'Section B-B paired with a side view showing cut faces, hidden internal features, and dimension lines. Inner circular feature ends just past the 25 mm mark and hatching and hidden/centerline alignment were adjusted accordingly to match the true depth.'
+            },
+            a7: {
+                badge: 'Lab Assignment 7',
+                title: '3D Extruded Wall & Interior Opening',
+                img: '2150-A7.jpg',
+                desc: '3D model created using extrusions shaded with edges view to separate wall heights and opening elements such as doors and windows. Some openings sit as distinct elements rather than cut-through solids. Would streamline via Presspull and dedicated 3D layers next time.'
+            },
+            a1: {
+                badge: 'Lab Assignment 1',
+                title: 'Geometric Layout & Radial Pattern',
+                img: '2150-A1.jpg',
+                desc: 'Two 2D AutoCAD practice drawings focusing on center-point construction, diameter-to-radius conversions, and radial spacing. For the lower circular layout, I split 180° into three 60° steps to set the 120° typical spacing, views sit cleanly near the origin without overlapping dimensions.'
+            },
+            a2: {
+                badge: 'Lab Assignment 2',
+                title: 'Construction Lines & Offsets',
+                img: '2150-A2.jpg',
+                desc: 'Comparisons showing construction geometry on the left and clean final linework on the right. I used reference circles, offsets, angled lines, and mirroring before trimming excess lines.'
+            }
+        };
+
+        let scale = 1;
+        let posX = 0;
+        let posY = 0;
+        let isDragging = false;
+        let startX = 0;
+        let startY = 0;
+        let activeTouches = new Map();
+        let lastPinchDist = null;
+
+        const panViewport = document.getElementById('panViewport');
+        const modalImg = document.getElementById('modalImg');
+        const zoomReadout = document.getElementById('zoomReadout');
+        const sideZoomSlider = document.getElementById('sideZoomSlider');
+
+        function clampPan() {
+            if (scale <= 1) {
+                posX = 0;
+                posY = 0;
+                return;
+            }
+            const rect = panViewport.getBoundingClientRect();
+            const maxX = Math.max(80, (rect.width * (scale - 1)) / 2 + 60);
+            const maxY = Math.max(80, (rect.height * (scale - 1)) / 2 + 60);
+            posX = Math.min(maxX, Math.max(-maxX, posX));
+            posY = Math.min(maxY, Math.max(-maxY, posY));
+        }
+
+        function applyTransform() {
+            clampPan();
+            modalImg.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
+            const pct = Math.round(scale * 100);
+            zoomReadout.textContent = `${pct}%`;
+            sideZoomSlider.value = pct;
+        }
+
+        function setZoomAtPoint(newScale, clientX, clientY) {
+            const clampedScale = Math.min(6, Math.max(1, newScale));
+            if (clientX !== undefined && clientY !== undefined && clampedScale !== scale) {
+                const rect = panViewport.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2 + posX;
+                const centerY = rect.top + rect.height / 2 + posY;
+                const factor = clampedScale / scale;
+                posX = (clientX - centerX) * (1 - factor) + posX;
+                posY = (clientY - centerY) * (1 - factor) + posY;
+            }
+            scale = clampedScale;
+            if (scale === 1) {
+                posX = 0;
+                posY = 0;
+            }
+            applyTransform();
+        }
+
+        function adjustZoom(delta) {
+            setZoomAtPoint(scale + delta);
+        }
+
+        function setZoomFromSlider(val) {
+            setZoomAtPoint(Number(val) / 100);
+        }
+
+        function resetZoom() {
+            scale = 1;
+            posX = 0;
+            posY = 0;
+            applyTransform();
+        }
+
+        // Scroll-wheel zoom anchored toward cursor like AutoCAD / Photos
+        panViewport.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const zoomStep = e.deltaY < 0 ? 0.25 : -0.25;
+            setZoomAtPoint(scale + zoomStep, e.clientX, e.clientY);
+        }, { passive: false });
+
+        // Mouse drag panning
+        panViewport.addEventListener('mousedown', (e) => {
+            if (scale <= 1) return;
+            isDragging = true;
+            startX = e.clientX - posX;
+            startY = e.clientY - posY;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            posX = e.clientX - startX;
+            posY = e.clientY - startY;
+            applyTransform();
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+
+        // Touch drag & pinch zoom for mobile/tablet
+        panViewport.addEventListener('touchstart', (e) => {
+            for (const touch of e.changedTouches) {
+                activeTouches.set(touch.identifier, { x: touch.clientX, y: touch.clientY });
+            }
+            if (activeTouches.size === 1) {
+                const t = e.touches[0];
+                isDragging = true;
+                startX = t.clientX - posX;
+                startY = t.clientY - posY;
+            } else if (activeTouches.size === 2) {
+                isDragging = false;
+                const pts = Array.from(activeTouches.values());
+                lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+            }
+        }, { passive: true });
+
+        panViewport.addEventListener('touchmove', (e) => {
+            if (scale > 1 || e.touches.length === 2) {
+                e.preventDefault();
+            }
+            for (const touch of e.changedTouches) {
+                activeTouches.set(touch.identifier, { x: touch.clientX, y: touch.clientY });
+            }
+            if (activeTouches.size === 2 && lastPinchDist) {
+                const pts = Array.from(activeTouches.values());
+                const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+                const midX = (pts[0].x + pts[1].x) / 2;
+                const midY = (pts[0].y + pts[1].y) / 2;
+                const ratio = dist / lastPinchDist;
+                lastPinchDist = dist;
+                setZoomAtPoint(scale * ratio, midX, midY);
+            } else if (activeTouches.size === 1 && isDragging && scale > 1) {
+                const t = e.touches[0];
+                posX = t.clientX - startX;
+                posY = t.clientY - startY;
+                applyTransform();
+            }
+        }, { passive: false });
+
+        panViewport.addEventListener('touchend', (e) => {
+            for (const touch of e.changedTouches) {
+                activeTouches.delete(touch.identifier);
+            }
+            if (activeTouches.size < 2) {
+                lastPinchDist = null;
+            }
+            if (activeTouches.size === 0) {
+                isDragging = false;
+            }
+        });
+
+        panViewport.addEventListener('dblclick', () => {
+            if (scale > 1) {
+                resetZoom();
+            } else {
+                setZoomAtPoint(2.5);
+            }
+        });
+
+        function filterDrawings(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === category);
+            });
+            document.querySelectorAll('.drawing-card').forEach(card => {
+                const match = category === 'all' || card.dataset.category === category;
+                card.classList.toggle('hidden', !match);
+            });
+        }
+
+        function openModal(id) {
+            const item = drawingsData[id];
+            if (!item) return;
+            document.getElementById('modalBadge').textContent = item.badge;
+            document.getElementById('modalTitle').textContent = item.title;
+            modalImg.src = item.img;
+            document.getElementById('modalDesc').textContent = item.desc;
+            resetZoom();
+            document.getElementById('drawingModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('drawingModal').classList.add('hidden');
+            document.body.style.overflow = '';
+            resetZoom();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Very slow, smooth floating top-layer CAD graphics (5 left, 6 right; scroll-independent)
+        (function initFloatingMotifs() {
+            const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReduced) return;
+
+            const configs = [
+                // 5 Left side floating graphics (very slow, multi-directional drift)
+                { id: 'motif-ucs',       side: 'left',  slot: 0, w1: 0.00017, w2: 0.00011, w3: 0.00021, w4: 0.00013, p1: 0.4, p2: 1.9, p3: 2.7, p4: 0.8, ampX: 18, ampY: 16, rotAmp: 12, rotSpeed: 0.00016, rotPhase: 0.5 },
+                { id: 'motif-ortho',     side: 'left',  slot: 1, w1: 0.00015, w2: 0.00013, w3: 0.00018, w4: 0.00012, p1: 2.1, p2: 0.6, p3: 4.2, p4: 3.1, ampX: 16, ampY: 15, rotAmp: 14, rotSpeed: -0.00014, rotPhase: 1.7 },
+                { id: 'motif-crosshair', side: 'left',  slot: 2, w1: 0.00019, w2: 0.00010, w3: 0.00016, w4: 0.00014, p1: 3.6, p2: 2.5, p3: 1.1, p4: 5.0, ampX: 18, ampY: 16, rotAmp: 15, rotSpeed: 0.00018, rotPhase: 2.9 },
+                { id: 'motif-fillet',    side: 'left',  slot: 3, w1: 0.00014, w2: 0.00012, w3: 0.00020, w4: 0.00009, p1: 5.1, p2: 3.8, p3: 0.3, p4: 2.2, ampX: 16, ampY: 15, rotAmp: 11, rotSpeed: -0.00013, rotPhase: 0.8 },
+                { id: 'motif-triangle',  side: 'left',  slot: 4, w1: 0.00018, w2: 0.00009, w3: 0.00015, w4: 0.00013, p1: 1.2, p2: 4.7, p3: 3.4, p4: 1.5, ampX: 17, ampY: 16, rotAmp: 13, rotSpeed: 0.00015, rotPhase: 3.8 },
+
+                // 7 Right side floating graphics (very slow, multi-directional drift)
+                { id: 'motif-dim',         side: 'right', slot: 0, w1: 0.00016, w2: 0.00011, w3: 0.00019, w4: 0.00012, p1: 0.9, p2: 2.8, p3: 1.6, p4: 4.4, ampX: 18, ampY: 14, rotAmp: 12, rotSpeed: -0.00015, rotPhase: 1.1 },
+                { id: 'motif-polar',       side: 'right', slot: 1, w1: 0.00018, w2: 0.00012, w3: 0.00017, w4: 0.00010, p1: 2.4, p2: 1.3, p3: 5.1, p4: 0.7, ampX: 16, ampY: 13, rotAmp: 14, rotSpeed: 0.00014, rotPhase: 2.3 },
+                { id: 'motif-iso',         side: 'right', slot: 2, w1: 0.00015, w2: 0.00013, w3: 0.00021, w4: 0.00011, p1: 3.9, p2: 5.2, p3: 2.2, p4: 3.6, ampX: 18, ampY: 14, rotAmp: 13, rotSpeed: -0.00017, rotPhase: 0.4 },
+                { id: 'motif-offset',      side: 'right', slot: 3, w1: 0.00017, w2: 0.00009, w3: 0.00016, w4: 0.00014, p1: 4.8, p2: 1.8, p3: 3.7, p4: 2.0, ampX: 16, ampY: 13, rotAmp: 12, rotSpeed: 0.00013, rotPhase: 2.8 },
+                { id: 'motif-datum',       side: 'right', slot: 4, w1: 0.00014, w2: 0.00012, w3: 0.00018, w4: 0.00010, p1: 1.5, p2: 3.4, p3: 0.6, p4: 5.3, ampX: 17, ampY: 13, rotAmp: 11, rotSpeed: -0.00016, rotPhase: 3.5 },
+                { id: 'motif-fillet-r',    side: 'right', slot: 5, w1: 0.00019, w2: 0.00010, w3: 0.00015, w4: 0.00012, p1: 5.6, p2: 4.1, p3: 2.9, p4: 1.2, ampX: 16, ampY: 13, rotAmp: 13, rotSpeed: 0.00015, rotPhase: 4.4 },
+                { id: 'motif-offset-trim', side: 'right', slot: 6, w1: 0.00015, w2: 0.00012, w3: 0.00018, w4: 0.00011, p1: 3.1, p2: 0.7, p3: 4.6, p4: 2.5, ampX: 16, ampY: 13, rotAmp: 12, rotSpeed: -0.00014, rotPhase: 5.1 }
+            ];
+
+            const items = configs
+                .map(cfg => {
+                    const el = document.getElementById(cfg.id);
+                    if (!el) return null;
+                    el.classList.remove('top-28', 'top-[44%]', 'bottom-24', 'top-32', 'top-[46%]', 'top-[30%]', 'top-[68%]', 'top-[31%]', 'top-[69%]', 'bottom-12', 'bottom-6', 'left-5', 'left-7', 'left-6', 'right-6', 'right-7');
+                    el.style.top = '0px';
+                    el.style.left = '0px';
+                    el.style.right = 'auto';
+                    el.style.bottom = 'auto';
+                    return { ...cfg, el, x: 0, y: 0, w: 88, h: 84 };
+                })
+                .filter(Boolean);
+
+            function computeFloating(nowMs) {
+                const vh = window.innerHeight || 800;
+                const vw = window.innerWidth || 1280;
+
+                // Top header clearance and bottom margin across full viewport height
+                const topBound = window.innerWidth >= 640 ? 74 : 66;
+                const bottomBound = vh - 16;
+                const availableHeight = Math.max(240, bottomBound - topBound);
+
+                // Central column width (max-w-4xl = 896px) centered on screen
+                const horizontalPad = vw >= 1024 ? 32 : (vw >= 640 ? 24 : 12);
+                const innerColW = Math.min(896, Math.max(0, vw - horizontalPad * 2));
+                const colCenter = vw / 2;
+                const leftColEdge = colCenter - innerColW / 2;
+                const rightColEdge = colCenter + innerColW / 2;
+
+                ['left', 'right'].forEach(side => {
+                    const sideItems = items.filter(it => it.side === side).sort((a, b) => a.slot - b.slot);
+                    const count = sideItems.length;
+                    const slotH = availableHeight / count;
+                    const minGap = Math.max(4, Math.min(12, (slotH - 84) * 0.35));
+
+                    const laneMinX = side === 'left' ? 10 : rightColEdge + 10;
+                    const laneMaxX = side === 'left' ? Math.max(laneMinX + 40, leftColEdge - 10) : Math.max(laneMinX + 40, vw - 10);
+
+                    sideItems.forEach((it, idx) => {
+                        const rect = it.el.getBoundingClientRect();
+                        it.w = rect.width || 88;
+                        it.h = rect.height || 84;
+
+                        const usableX = Math.max(0, laneMaxX - laneMinX - it.w);
+                        const baseX = laneMinX + usableX * 0.5;
+
+                        const slotTop = topBound + idx * slotH;
+                        const slotBottom = slotTop + slotH;
+                        const baseY = slotTop + Math.max(0, (slotH - it.h) * 0.5);
+
+                        // Aperiodic, very slow multi-directional floating drift (completely independent of scrollY)
+                        const driftX = (
+                            Math.sin(nowMs * it.w1 + it.p1) * 0.55 +
+                            Math.cos(nowMs * it.w2 + it.p2) * 0.45
+                        ) * it.ampX;
+
+                        const maxSlotOffsetY = Math.max(4, (slotH - it.h) * 0.42);
+                        const effectiveAmpY = Math.min(it.ampY, maxSlotOffsetY);
+                        const driftY = (
+                            Math.cos(nowMs * it.w3 + it.p3) * 0.55 +
+                            Math.sin(nowMs * it.w4 + it.p4) * 0.45
+                        ) * effectiveAmpY;
+
+                        let nextX = baseX + driftX;
+                        nextX = Math.max(laneMinX, Math.min(laneMaxX - it.w, nextX));
+
+                        let nextY = baseY + driftY;
+                        nextY = Math.max(slotTop + 1, Math.min(slotBottom - it.h - 1, nextY));
+
+                        it.x = nextX;
+                        it.y = nextY;
+                    });
+
+                    // Ensure clean vertical spacing within the active viewport height
+                    for (let i = 1; i < sideItems.length; i++) {
+                        const prev = sideItems[i - 1];
+                        const curr = sideItems[i];
+                        if (curr.y < prev.y + prev.h + minGap) {
+                            curr.y = prev.y + prev.h + minGap;
+                        }
+                    }
+                    for (let i = sideItems.length - 1; i >= 0; i--) {
+                        const curr = sideItems[i];
+                        if (curr.y + curr.h > bottomBound) {
+                            curr.y = bottomBound - curr.h;
+                        }
+                        if (i > 0) {
+                            const prev = sideItems[i - 1];
+                            if (prev.y + prev.h + minGap > curr.y) {
+                                prev.y = curr.y - minGap - prev.h;
+                            }
+                        }
+                    }
+
+                    sideItems.forEach(it => {
+                        const deg = Math.sin(nowMs * Math.abs(it.rotSpeed) + it.rotPhase) * it.rotAmp;
+                        it.el.style.transform = `translate3d(${it.x.toFixed(1)}px, ${it.y.toFixed(1)}px, 0) rotate(${deg.toFixed(1)}deg)`;
+                    });
+                });
+            }
+
+            function step(nowMs) {
+                computeFloating(nowMs);
+                window.requestAnimationFrame(step);
+            }
+
+            window.requestAnimationFrame(step);
+        })();
+
+        // Ensure leaving even a single pixel of a drawing card (including during scroll)
+        // releases the spotlight/dimming shadow immediately without lag.
+        (function initInstantHoverRelease() {
+            let lastPointerX = null;
+            let lastPointerY = null;
+
+            function syncHoverCardUnderPointer() {
+                if (lastPointerX === null || lastPointerY === null) return;
+                const hoveredCard = document.querySelector('.drawing-card.is-pointer-hover');
+                const elUnderCursor = document.elementFromPoint(lastPointerX, lastPointerY);
+                const activeCard = elUnderCursor ? elUnderCursor.closest('.drawing-card') : null;
+
+                if (hoveredCard && hoveredCard !== activeCard) {
+                    hoveredCard.classList.remove('is-pointer-hover');
+                }
+                if (activeCard && !activeCard.classList.contains('is-pointer-hover')) {
+                    activeCard.classList.add('is-pointer-hover');
+                }
+            }
+
+            document.addEventListener('mousemove', (e) => {
+                lastPointerX = e.clientX;
+                lastPointerY = e.clientY;
+                syncHoverCardUnderPointer();
+            }, { passive: true });
+
+            window.addEventListener('scroll', syncHoverCardUnderPointer, { passive: true });
+            window.addEventListener('wheel', syncHoverCardUnderPointer, { passive: true });
+            document.addEventListener('mouseleave', () => {
+                lastPointerX = null;
+                lastPointerY = null;
+                document.querySelectorAll('.drawing-card.is-pointer-hover').forEach(c => c.classList.remove('is-pointer-hover'));
+            });
+        })();
+    </script>
+</body>
+</html>
