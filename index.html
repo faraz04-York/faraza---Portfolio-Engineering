@@ -167,6 +167,7 @@
             border-color: #C86D51 !important;
             opacity: 1 !important;
         }
+
     </style>
 </head>
 <body class="selection:bg-terracotta/20 selection:text-terracotta flex flex-col min-h-screen">
@@ -231,8 +232,38 @@
                         </div>
 
                         <div class="flex flex-wrap items-center gap-3 pt-2">
-<a href="Faraz_Ahmad_Resume_EllisDon_IgnitED.pdf" target="_blank" rel="noopener" class="btn-magnetic px-5 py-2.5 rounded-full bg-mossGreen text-white text-xs font-bold hover:bg-mossHover flex items-center gap-2">                                <i class="fa-solid fa-file-pdf text-[11px]"></i> Resume PDF
+                            <a href="Faraz_Ahmad_Resume_EllisDon_IgnitED.pdf" target="_blank" rel="noopener" class="btn-magnetic px-5 py-2.5 rounded-full bg-mossGreen text-white text-xs font-bold hover:bg-mossHover flex items-center gap-2 shadow-sm">
+                                <i class="fa-solid fa-file-pdf text-[11px]"></i> Resume PDF
                             </a>
+                            <button type="button" onclick="openCivl2150Window()" class="btn-magnetic px-5 py-2.5 rounded-full bg-terracotta text-white text-xs font-bold hover:bg-terracottaHover flex items-center gap-2 shadow-sm">
+                                <i class="fa-solid fa-compass-drafting text-[11px]"></i> CIVL 2150 CAD E-Portfolio
+                                <span class="px-1.5 py-0.5 rounded-full bg-white/20 font-mono text-[10px]">8 Drawings</span>
+                            </button>
+                        </div>
+
+                        <!-- Compact CAD Preview Card right under action buttons -->
+                        <div class="mt-3 p-3 rounded-organic-2 bg-white border border-borderWarm flex items-center gap-3.5 max-w-xl shadow-sm">
+                            <button type="button" onclick="openCivl2150Window()" class="relative w-24 h-16 rounded-lg overflow-hidden border border-borderWarm bg-linenBg shrink-0 group focus:outline-none">
+                                <img src="CIVL-2150/2150-MP1-P2.jpg" alt="CIVL 2150 Cottage Wall Cross-Section Preview" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            </button>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="font-mono text-[10px] font-bold uppercase text-terracotta">AutoCAD Showcase</span>
+                                    <span class="text-[10px] text-charcoalText/50">&bull;</span>
+                                    <span class="font-mono text-[10px] text-mossGreen font-semibold">Mini Projects &amp; Labs</span>
+                                </div>
+                                <p class="text-[11px] text-charcoalText/75 truncate mt-0.5">
+                                    Cottage sections, floor/site plan, 3D extrusions &amp; 2D CAD labs.
+                                </p>
+                                <div class="flex items-center gap-3 mt-1 text-[11px] font-bold">
+                                    <button type="button" onclick="openCivl2150Window()" class="text-terracotta hover:underline">
+                                        Open Floating Window &rarr;
+                                    </button>
+                                    <a href="CIVL-2150/e-portfolio-2150.html" target="_blank" rel="noopener" class="text-mossGreen/80 hover:text-mossGreen hover:underline">
+                                        Full Page
+                                    </a>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -305,23 +336,23 @@
             <!-- Dynamic Album Grid -->
             <div id="albumGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 
-                <!-- 1. Automatic Soil Watering System -->
-                <div id="proj-1" class="album-item photo-card cursor-pointer group" data-category="projects" onclick="openModal('proj-1')">
-                    <div class="paper-grain p-4 rounded-organic-1 border border-borderWarm relative flex flex-col h-full justify-between">
-                        <div class="washi-tape absolute -top-2.5 right-6 px-4 py-0.5 text-[10px] font-mono text-mossGreen font-bold">PROJECT #01</div>
+                <!-- 1. AutoCAD & Hand Drafting -->
+                <div id="proj-4" class="album-item photo-card cursor-pointer group" data-category="work" onclick="openModal('proj-4')">
+                    <div class="paper-grain p-4 rounded-organic-2 border border-borderWarm relative flex flex-col h-full justify-between">
+                        <div class="washi-tape-right absolute -top-2.5 left-6 px-4 py-0.5 text-[10px] font-mono text-terracotta font-bold">CAD &amp; DRAFTING</div>
                         <div>
                             <div class="relative h-48 rounded-xl overflow-hidden bg-linenBg mb-4 border border-borderWarm/60">
-                                <img src="irrigation.jpeg" alt="Automatic Soil Watering System" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                                <span class="absolute top-2.5 left-2.5 bg-linenCard/90 backdrop-blur-sm text-terracotta font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-borderWarm">Electronics & MATLAB &bull; 3 Photos</span>
+                                <img src="CIVL-2150/2150-MP1-P2.jpg" alt="AutoCAD & Hand Drafting" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                <span class="absolute top-2.5 left-2.5 bg-linenCard/90 backdrop-blur-sm text-mossGreen font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-borderWarm">AutoCAD &amp; Hand Drafting &bull; 10 Photos</span>
                             </div>
-                            <h3 class="font-serif text-lg font-bold text-charcoalText group-hover:text-terracotta transition-colors">Automatic Soil Watering System</h3>
+                            <h3 class="font-serif text-lg font-bold text-charcoalText group-hover:text-terracotta transition-colors">AutoCAD &amp; Hand Drafting</h3>
                             <p class="text-xs text-charcoalText/75 mt-1.5 line-clamp-3">
-                                Developed an automated plant watering device utilizing a real-time soil moisture voltage feedback sensor, microcontroller integration, and MATLAB data to optimize water delivery for dry soil through a connected water-pump.
+                                Drafted and modeled a collection of AutoCAD projects using 2D drafting techniques, layer management, annotation, and 3D modeling to precisely build cottage elevations, site plans, 3D models, concrete beam sections and more.
                             </p>
                         </div>
                         <div class="pt-3 mt-4 border-t border-borderWarm/60 flex items-center justify-between text-xs">
-                            <span class="font-mono text-[10px] text-mossGreen font-bold">Voltage Sensor &bull; MATLAB</span>
-                            <span class="font-bold text-terracotta flex items-center gap-1 hover:underline">View Slideshow <i class="fa-solid fa-images text-[10px]"></i></span>
+                            <span class="font-mono text-[10px] text-mossGreen font-bold">AutoCAD &bull; Isometric &bull; Orthographic</span>
+                            <span class="font-bold text-mossGreen flex items-center gap-1 hover:underline">View Slideshow <i class="fa-solid fa-images text-[10px]"></i></span>
                         </div>
                     </div>
                 </div>
@@ -431,22 +462,22 @@
                     </div>
                 </div>
 
-                <!-- 7. RFID Security Access System -->
-                <div id="proj-3" class="album-item photo-card cursor-pointer group" data-category="projects" onclick="openModal('proj-3')">
+                <!-- 7. Automatic Soil Watering System -->
+                <div id="proj-1" class="album-item photo-card cursor-pointer group" data-category="projects" onclick="openModal('proj-1')">
                     <div class="paper-grain p-4 rounded-organic-1 border border-borderWarm relative flex flex-col h-full justify-between">
-                        <div class="washi-tape absolute -top-2.5 right-6 px-4 py-0.5 text-[10px] font-mono text-mossGreen font-bold">1ST PLACE FINALIST</div>
+                        <div class="washi-tape absolute -top-2.5 right-6 px-4 py-0.5 text-[10px] font-mono text-mossGreen font-bold">PROJECT #01</div>
                         <div>
                             <div class="relative h-48 rounded-xl overflow-hidden bg-linenBg mb-4 border border-borderWarm/60">
-                                <img src="RFID1.jpeg" alt="RFID Security Access System" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                                <span class="absolute top-2.5 left-2.5 bg-linenCard/90 backdrop-blur-sm text-terracotta font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-borderWarm">Embedded & GUI &bull; 3 Photos</span>
+                                <img src="irrigation.jpeg" alt="Automatic Soil Watering System" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                <span class="absolute top-2.5 left-2.5 bg-linenCard/90 backdrop-blur-sm text-terracotta font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-borderWarm">Electronics & MATLAB &bull; 3 Photos</span>
                             </div>
-                            <h3 class="font-serif text-lg font-bold text-charcoalText group-hover:text-terracotta transition-colors">RFID Security & Access Control System</h3>
+                            <h3 class="font-serif text-lg font-bold text-charcoalText group-hover:text-terracotta transition-colors">Automatic Soil Watering System</h3>
                             <p class="text-xs text-charcoalText/75 mt-1.5 line-clamp-3">
-                                Prototyped an access control gate using an Arduino Uno R3, RFID tags, and servo latch actuation. Built custom breadboard circuitry, an LCD status screen, and a desktop GUI dashboard for real-time access monitoring.
+                                Developed an automated plant watering device utilizing a real-time soil moisture voltage feedback sensor, microcontroller integration, and MATLAB data to optimize water delivery for dry soil through a connected water-pump.
                             </p>
                         </div>
                         <div class="pt-3 mt-4 border-t border-borderWarm/60 flex items-center justify-between text-xs">
-                            <span class="font-mono text-[10px] text-mossGreen font-bold">RFID &bull; Servo &bull; GUI Dashboard</span>
+                            <span class="font-mono text-[10px] text-mossGreen font-bold">Voltage Sensor &bull; MATLAB</span>
                             <span class="font-bold text-terracotta flex items-center gap-1 hover:underline">View Slideshow <i class="fa-solid fa-images text-[10px]"></i></span>
                         </div>
                     </div>
@@ -494,23 +525,23 @@
                     </div>
                 </div>
 
-                <!-- 10. Isometric Hand Drafting -->
-                <div id="proj-4" class="album-item photo-card cursor-pointer group" data-category="work" onclick="openModal('proj-4')">
-                    <div class="paper-grain p-4 rounded-organic-2 border border-borderWarm relative flex flex-col h-full justify-between">
-                        <div class="washi-tape-right absolute -top-2.5 left-6 px-4 py-0.5 text-[10px] font-mono text-terracotta font-bold">HONOURABLE MENTION</div>
+                <!-- 10. RFID Security Access System -->
+                <div id="proj-3" class="album-item photo-card cursor-pointer group" data-category="projects" onclick="openModal('proj-3')">
+                    <div class="paper-grain p-4 rounded-organic-1 border border-borderWarm relative flex flex-col h-full justify-between">
+                        <div class="washi-tape absolute -top-2.5 right-6 px-4 py-0.5 text-[10px] font-mono text-mossGreen font-bold">1ST PLACE FINALIST</div>
                         <div>
                             <div class="relative h-48 rounded-xl overflow-hidden bg-linenBg mb-4 border border-borderWarm/60">
-                                <img src="drafting1.jpeg" alt="Isometric Hand Drafting Layouts" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                                <span class="absolute top-2.5 left-2.5 bg-linenCard/90 backdrop-blur-sm text-mossGreen font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-borderWarm">Drafting &bull; Multi-Photo</span>
+                                <img src="RFID1.jpeg" alt="RFID Security Access System" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                <span class="absolute top-2.5 left-2.5 bg-linenCard/90 backdrop-blur-sm text-terracotta font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-borderWarm">Embedded & GUI &bull; 3 Photos</span>
                             </div>
-                            <h3 class="font-serif text-lg font-bold text-charcoalText group-hover:text-terracotta transition-colors">Isometric Hand Drafting & Technical Layouts</h3>
+                            <h3 class="font-serif text-lg font-bold text-charcoalText group-hover:text-terracotta transition-colors">RFID Security & Access Control System</h3>
                             <p class="text-xs text-charcoalText/75 mt-1.5 line-clamp-3">
-                                Created technical hand drawings with T-squares and drafting tools—covering 3D isometric views, orthographic projections, line weights, and construction site ground layouts/templates.
+                                Prototyped an access control gate using an Arduino Uno R3, RFID tags, and servo latch actuation. Built custom breadboard circuitry, an LCD status screen, and a desktop GUI dashboard for real-time access monitoring.
                             </p>
                         </div>
                         <div class="pt-3 mt-4 border-t border-borderWarm/60 flex items-center justify-between text-xs">
-                            <span class="font-mono text-[10px] text-mossGreen font-bold">Isometric Layout &bull; Geometry</span>
-                            <span class="font-bold text-mossGreen flex items-center gap-1 hover:underline">View Slideshow <i class="fa-solid fa-images text-[10px]"></i></span>
+                            <span class="font-mono text-[10px] text-mossGreen font-bold">RFID &bull; Servo &bull; GUI Dashboard</span>
+                            <span class="font-bold text-terracotta flex items-center gap-1 hover:underline">View Slideshow <i class="fa-solid fa-images text-[10px]"></i></span>
                         </div>
                     </div>
                 </div>
@@ -537,7 +568,6 @@
                             <span class="px-2.5 py-1 bg-linenBg border border-borderWarm rounded-full font-semibold">Full G Driver's License + Vehicle Access</span>
                             <span class="px-2.5 py-1 bg-linenBg border border-borderWarm rounded-full font-semibold">Working at Heights</span>
                             <span class="px-2.5 py-1 bg-linenBg border border-borderWarm rounded-full font-semibold">Drone Basic Pilot License</span>
-                            <span class="px-2.5 py-1 bg-linenBg border border-borderWarm rounded-full font-semibold">Drone Multispectral Mapping (Exp Nov)</span>
                             <span class="px-2.5 py-1 bg-linenBg border border-borderWarm rounded-full font-semibold">Own All Site PPE</span>
                             <span class="px-2.5 py-1 bg-linenBg border border-borderWarm rounded-full font-semibold">Local 27 Union Member</span>
                             <span class="px-2.5 py-1 bg-linenBg border border-borderWarm rounded-full font-semibold">Confined Spaces Safety</span>
@@ -597,7 +627,7 @@
                     <i class="fa-brands fa-linkedin text-[#0A66C2]"></i> bit.ly/farazahmad
                 </a>
             </div>
-            <p class="text-[11px] text-charcoalText/50 pt-4 border-t border-borderWarm/40 mt-4">&copy; 2026 Faraz Ahmad &bull; Built with HTML & Tailwind CSS</p>
+            <p class="text-[11px] text-charcoalText/50 pt-4 border-t border-borderWarm/40 mt-4 text-center">&copy; 2026 Faraz Ahmad &bull; Lassonde School of Engineering</p>
         </div>
     </footer>
 
@@ -614,8 +644,9 @@
             
             <div class="p-5 overflow-y-auto space-y-4 text-xs">
                 <!-- Interactive Main Image View -->
-                <div class="relative aspect-video bg-linenBg rounded-xl overflow-hidden border border-borderWarm group">
-                    <img id="modalImg" src="" alt="Preview" loading="eager" decoding="async" class="w-full h-full object-cover">
+                <div id="modalStage" class="relative aspect-video bg-white rounded-xl overflow-hidden border border-borderWarm group flex items-center justify-center">
+                    <img id="modalImg" src="" alt="Preview" loading="eager" decoding="sync" class="w-full h-full object-cover will-change-[opacity]">
+                    <div id="modalFlash" class="pointer-events-none absolute inset-0 bg-white opacity-0 will-change-[opacity]"></div>
                     
                     <!-- Left Arrow -->
                     <button id="prevBtn" onclick="changeSlide(-1)" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/80 hover:bg-white text-charcoalText flex items-center justify-center shadow-md transition-all">
@@ -660,9 +691,20 @@
                 images: ['RFID1.jpeg', 'RFID2.jpeg', 'RFID3.jpeg'] 
             },
             'proj-4': { 
-                title: 'Isometric Hand Drafting & Technical Layouts', 
-                desc: 'Created technical hand drawings with T-squares and drafting tools—covering 3D isometric views, orthographic projections, line weights, and construction site ground layouts/templates.', 
-                images: ['drafting1.jpeg', 'drafting2.jpeg'] 
+                title: 'AutoCAD & Hand Drafting', 
+                desc: 'Drafted and modeled a collection of AutoCAD projects using 2D drafting techniques, layer management, annotation, and 3D modeling to precisely build cottage elevations, site plans, 3D models, concrete beam sections and more.', 
+                images: [
+                    'CIVL-2150/2150-MP1-P2.jpg',
+                    'CIVL-2150/2150-MP2.jpg',
+                    'CIVL-2150/2150-MP1-P1.jpg',
+                    'CIVL-2150/2150-A6.jpg',
+                    'CIVL-2150/2150-A5.jpg',
+                    'CIVL-2150/2150-A7.jpg',
+                    'CIVL-2150/2150-A1.jpg',
+                    'CIVL-2150/2150-A2.jpg',
+                    'drafting1.jpeg',
+                    'drafting2.jpeg'
+                ] 
             },
             'club-1': { 
                 title: 'York University Concrete Canoe Team', 
@@ -697,7 +739,7 @@
         };
 
         const categoryOrder = {
-            'all': ['proj-1', 'proj-2', 'comp-2', 'comp-1', 'club-1', 'vol-1', 'proj-3', 'work-1', 'vol-2', 'proj-4'],
+            'all': ['proj-4', 'proj-2', 'comp-2', 'comp-1', 'club-1', 'vol-1', 'proj-1', 'work-1', 'vol-2', 'proj-3'],
             'projects': ['proj-1', 'proj-2', 'proj-3'],
             'clubs': ['club-1'],
             'competitions': ['comp-2', 'comp-1'],
@@ -707,7 +749,10 @@
 
         let currentImages = [];
         let currentSlideIndex = 0;
+        let currentModalId = null;
         let slideTimer = null;
+        let galleryReadyPromise = Promise.resolve();
+        const decodedImageCache = new Map();
 
         function filterCategory(cat) {
             document.querySelectorAll('.category-tab').forEach(tab => {
@@ -730,13 +775,53 @@
             });
         }
 
+        function ensureImageDecoded(src, priority = 'auto') {
+            if (decodedImageCache.has(src)) {
+                return decodedImageCache.get(src);
+            }
+            const promise = new Promise((resolve) => {
+                const img = new Image();
+                img.decoding = 'async';
+                if ('fetchPriority' in img) {
+                    img.fetchPriority = priority;
+                }
+                const done = () => {
+                    if (typeof img.decode === 'function') {
+                        img.decode().then(resolve).catch(resolve);
+                    } else {
+                        resolve();
+                    }
+                };
+                img.onload = done;
+                img.onerror = resolve;
+                img.src = src;
+                if (img.complete) {
+                    done();
+                }
+            });
+            decodedImageCache.set(src, promise);
+            return promise;
+        }
+
+        function preloadGalleryImages(images, activeIdx = 0) {
+            const nextIdx = images.length > 0 ? (activeIdx + 1) % images.length : 0;
+            return Promise.all(
+                images.map((src, idx) => {
+                    const priority = idx === activeIdx ? 'high' : (idx === nextIdx ? 'auto' : 'low');
+                    return ensureImageDecoded(src, priority);
+                })
+            );
+        }
+
         function openModal(id) {
             const data = itemData[id];
             if(!data) return;
 
+            stopTimer();
             document.getElementById('modalTitle').textContent = data.title;
             document.getElementById('modalDesc').textContent = data.desc;
 
+            currentModalId = id;
             currentImages = data.images || [];
             currentSlideIndex = 0;
 
@@ -750,9 +835,9 @@
                 currentImages.forEach((imgUrl, idx) => {
                     const thumb = document.createElement('img');
                     thumb.src = imgUrl;
-                    thumb.loading = 'lazy';
+                    thumb.loading = idx === 0 ? 'eager' : 'lazy';
                     thumb.decoding = 'async';
-                    thumb.className = `w-12 h-10 object-cover rounded-md border-2 border-transparent cursor-pointer opacity-60 hover:opacity-100 transition-all ${idx === 0 ? 'thumb-active' : ''}`;
+                    thumb.className = `w-12 h-10 object-cover rounded-md border-2 border-transparent cursor-pointer opacity-60 hover:opacity-100 transition-opacity duration-200 ${idx === 0 ? 'thumb-active' : ''}`;
                     thumb.onclick = () => goToSlide(idx);
                     thumbBar.appendChild(thumb);
                 });
@@ -761,30 +846,31 @@
                 document.getElementById('nextBtn').classList.add('hidden');
             }
 
-            renderSlide(false);
             document.getElementById('itemModal').classList.remove('hidden');
-            startTimer();
+
+            // Render first image immediately and wait until all gallery images are decoded
+            // before starting automatic cycling so transitions never lag mid-slideshow.
+            galleryReadyPromise = preloadGalleryImages(currentImages, 0);
+            ensureImageDecoded(currentImages[0], 'high').then(() => {
+                renderSlide(false);
+            });
+            galleryReadyPromise.then(() => {
+                if (!document.getElementById('itemModal').classList.contains('hidden')) {
+                    startTimer();
+                }
+            });
         }
 
-        function renderSlide(animate = true) {
-            if (currentImages.length === 0) return;
-            const modalImg = document.getElementById('modalImg');
-            
-            if (animate) {
-                modalImg.style.transition = 'opacity 0.25s ease-in-out';
-                modalImg.style.opacity = '0.4';
-                setTimeout(() => {
-                    modalImg.src = currentImages[currentSlideIndex];
-                    modalImg.style.opacity = '1';
-                }, 120);
+        function applyModalImageFit(modalImg) {
+            const isEdgeToEdgeAutocadSlide = currentModalId === 'proj-4' && (currentSlideIndex === 4 || currentSlideIndex === 6);
+            if (isEdgeToEdgeAutocadSlide) {
+                modalImg.className = 'w-full h-full object-fill will-change-[opacity]';
             } else {
-                modalImg.style.transition = 'none';
-                modalImg.style.opacity = '1';
-                modalImg.src = currentImages[currentSlideIndex];
+                modalImg.className = 'w-full h-full object-cover will-change-[opacity]';
             }
+        }
 
-            document.getElementById('slideCounter').textContent = `${currentSlideIndex + 1} / ${currentImages.length}`;
-
+        function updateThumbnailsImmediate() {
             const thumbs = document.querySelectorAll('#thumbBar img');
             thumbs.forEach((t, i) => {
                 if (i === currentSlideIndex) {
@@ -792,6 +878,57 @@
                 } else {
                     t.classList.remove('thumb-active');
                 }
+            });
+        }
+
+        let slideSwapToken = 0;
+
+        function renderSlide(animate = true) {
+            if (currentImages.length === 0) return;
+            const modalImg = document.getElementById('modalImg');
+            const modalFlash = document.getElementById('modalFlash');
+            const nextSrc = currentImages[currentSlideIndex];
+            const token = ++slideSwapToken;
+
+            updateThumbnailsImmediate();
+            document.getElementById('slideCounter').textContent = `${currentSlideIndex + 1} / ${currentImages.length}`;
+
+            // Keep upcoming slide warm while keeping distant slides low-priority
+            if (currentImages.length > 1) {
+                const upcomingIdx = (currentSlideIndex + 1) % currentImages.length;
+                ensureImageDecoded(currentImages[upcomingIdx], 'auto');
+            }
+
+            ensureImageDecoded(nextSrc, 'high').then(() => {
+                if (token !== slideSwapToken) return;
+
+                modalImg.style.transition = 'none';
+                modalImg.src = nextSrc;
+                applyModalImageFit(modalImg);
+
+                if (!animate) {
+                    modalImg.style.opacity = '1';
+                    if (modalFlash) {
+                        modalFlash.style.transition = 'none';
+                        modalFlash.style.opacity = '0';
+                    }
+                    return;
+                }
+
+                modalImg.style.opacity = '1';
+                if (modalFlash) {
+                    modalFlash.style.transition = 'none';
+                    modalFlash.style.opacity = '0.65';
+                    void modalFlash.offsetWidth;
+                }
+
+                requestAnimationFrame(() => {
+                    if (token !== slideSwapToken) return;
+                    if (modalFlash) {
+                        modalFlash.style.transition = 'opacity 0.24s ease-out';
+                        modalFlash.style.opacity = '0';
+                    }
+                });
             });
         }
 
@@ -830,9 +967,147 @@
         }
 
         function closeModal() {
+            slideSwapToken++;
             stopTimer();
             document.getElementById('itemModal').classList.add('hidden');
         }
+    </script>
+
+    <!-- CIVL 2150 FLOATING WINDOW (Supports Minimize, Maximize/Restore, Close) -->
+    <div id="civl2150Window" class="hidden fixed top-[6vh] left-[5vw] sm:left-[8vw] w-[90vw] sm:w-[84vw] h-[86vh] z-50 flex-col bg-linenCard rounded-organic-1 border border-borderWarm shadow-2xl overflow-hidden transition-all duration-200">
+        <!-- Window Header -->
+        <div class="px-4 py-2.5 bg-charcoalText text-linenCard flex items-center justify-between gap-2 select-none shrink-0">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-terracotta shrink-0"></span>
+                <span class="font-serif text-xs sm:text-sm font-bold truncate">LE/CIVL 2150 CAD E-Portfolio</span>
+                <span class="hidden md:inline font-mono text-[10px] text-linenCard/70 truncate">8 Drawings &bull; Zoom &amp; Pan</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <a href="CIVL-2150/e-portfolio-2150.html" target="_blank" rel="noopener" title="Open in new tab" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-linenCard transition-colors">
+                    New Tab <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5"></i>
+                </a>
+                <button type="button" onclick="minimizeCivl2150Window()" title="Minimize" aria-label="Minimize window" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-minus"></i>
+                </button>
+                <button type="button" id="civlMaxBtn" onclick="toggleMaximizeCivl2150Window()" title="Maximize" aria-label="Maximize or restore window" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center justify-center transition-colors">
+                    <i class="fa-regular fa-square"></i>
+                </button>
+                <button type="button" onclick="closeCivl2150Window()" title="Close" aria-label="Close window" class="w-7 h-7 rounded-lg bg-terracotta hover:bg-terracottaHover text-white font-bold text-xs flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Embedded E-Portfolio -->
+        <iframe
+            id="civl2150Frame"
+            src=""
+            data-src="CIVL-2150/e-portfolio-2150.html"
+            title="LE/CIVL 2150 CAD E-Portfolio"
+            class="flex-1 w-full h-full border-0 bg-linenBg"
+        ></iframe>
+    </div>
+
+    <!-- MINIMIZED DOCK PILL -->
+    <button
+        type="button"
+        id="civl2150MinimizedBar"
+        onclick="restoreCivl2150Window()"
+        class="hidden fixed bottom-4 right-4 z-50 items-center gap-2.5 px-4 py-2.5 rounded-full bg-charcoalText text-linenCard border border-mossGreen shadow-xl text-xs font-bold hover:bg-mossGreen transition-all"
+    >
+        <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+        <span>CIVL 2150 CAD</span>
+        <span class="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-mono">Restore</span>
+    </button>
+
+    <script>
+        (function () {
+            const winEl = document.getElementById('civl2150Window');
+            const barEl = document.getElementById('civl2150MinimizedBar');
+            const frameEl = document.getElementById('civl2150Frame');
+            const maxBtn = document.getElementById('civlMaxBtn');
+            let isMaximized = false;
+
+            function applyWindowState() {
+                if (!winEl) return;
+                if (isMaximized) {
+                    winEl.classList.remove('top-[6vh]', 'left-[5vw]', 'sm:left-[8vw]', 'w-[90vw]', 'sm:w-[84vw]', 'h-[86vh]', 'rounded-organic-1');
+                    winEl.classList.add('inset-0', 'w-screen', 'h-screen', 'rounded-none');
+                    if (maxBtn) {
+                        maxBtn.innerHTML = '<i class="fa-regular fa-window-restore"></i>';
+                        maxBtn.title = 'Restore';
+                    }
+                } else {
+                    winEl.classList.remove('inset-0', 'w-screen', 'h-screen', 'rounded-none');
+                    winEl.classList.add('top-[6vh]', 'left-[5vw]', 'sm:left-[8vw]', 'w-[90vw]', 'sm:w-[84vw]', 'h-[86vh]', 'rounded-organic-1');
+                    if (maxBtn) {
+                        maxBtn.innerHTML = '<i class="fa-regular fa-square"></i>';
+                        maxBtn.title = 'Maximize';
+                    }
+                }
+            }
+
+            window.openCivl2150Window = function () {
+                if (frameEl && !frameEl.getAttribute('src')) {
+                    frameEl.setAttribute('src', frameEl.getAttribute('data-src'));
+                }
+                if (barEl) {
+                    barEl.classList.add('hidden');
+                    barEl.classList.remove('flex');
+                }
+                if (winEl) {
+                    winEl.classList.remove('hidden');
+                    winEl.classList.add('flex');
+                }
+                applyWindowState();
+            };
+
+            window.minimizeCivl2150Window = function () {
+                if (winEl) {
+                    winEl.classList.add('hidden');
+                    winEl.classList.remove('flex');
+                }
+                if (barEl) {
+                    barEl.classList.remove('hidden');
+                    barEl.classList.add('flex');
+                }
+            };
+
+            window.restoreCivl2150Window = function () {
+                if (barEl) {
+                    barEl.classList.add('hidden');
+                    barEl.classList.remove('flex');
+                }
+                if (winEl) {
+                    winEl.classList.remove('hidden');
+                    winEl.classList.add('flex');
+                }
+                applyWindowState();
+            };
+
+            window.toggleMaximizeCivl2150Window = function () {
+                isMaximized = !isMaximized;
+                applyWindowState();
+            };
+
+            window.closeCivl2150Window = function () {
+                isMaximized = false;
+                if (winEl) {
+                    winEl.classList.add('hidden');
+                    winEl.classList.remove('flex');
+                }
+                if (barEl) {
+                    barEl.classList.add('hidden');
+                    barEl.classList.remove('flex');
+                }
+            };
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && winEl && !winEl.classList.contains('hidden')) {
+                    closeCivl2150Window();
+                }
+            });
+        })();
     </script>
 </body>
 </html>
